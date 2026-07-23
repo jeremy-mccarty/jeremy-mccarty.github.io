@@ -5,93 +5,440 @@ interface Repo {
   title: string;
   description: string;
   link: string;
-  language?: string;
-  stars?: number;
+  language: string;
+  color: string;
 }
 
-// Manually add your pinned repos here
-const pinnedRepos: Repo[] = [
+const smallThings: Repo[] = [
   {
-    title: "InputManagerModule",
-    description: "This .dll holds the implementation of a delegate based input manager for use with the Unity game engine. Essentially, it serves as a delegate interface for an XInput wrapper.",
-    link: "#",
-    language: "C#",
-    stars: 1
+    title: "Still",
+    description: "A quiet, browser-based mindfulness timer. No accounts, no tracking, no installation.",
+    link: "https://github.com/jeremy-mccarty/still",
+    language: "HTML",
+    color: "#e34c26",
+  },
+  {
+    title: "Qi Gong Timer",
+    description: "Offline-capable timer for 5-minute Qi Gong movement routines.",
+    link: "https://github.com/jeremy-mccarty/qi-gong-timer",
+    language: "HTML",
+    color: "#e34c26",
+  },
+];
+
+const projects: Repo[] = [
+  {
+    title: "unreal-loc-tool",
+    description: "Convert CSV localization files to Unreal-compatible .po files and back, with batch support.",
+    link: "https://github.com/jeremy-mccarty/unreal-loc-tool",
+    language: "Python",
+    color: "#3572A5",
+  },
+  {
+    title: "blueprint-viewer",
+    description: "Desktop application for visualizing Unreal Engine Blueprints from pasted blueprint text.",
+    link: "https://github.com/jeremy-mccarty/blueprint-viewer",
+    language: "Python",
+    color: "#3572A5",
+  },
+  {
+    title: "texture-packer",
+    description: "Pack and unpack RGBA texture channels across Linux, Windows, and macOS.",
+    link: "https://github.com/jeremy-mccarty/texture-packer",
+    language: "Python",
+    color: "#3572A5",
   },
   {
     title: "csv-to-json",
-    description: "Converts .csv files to .json files.",
-    link: "#",
+    description: "Convert CSV files to JSON easily across Linux, Windows, and macOS.",
+    link: "https://github.com/jeremy-mccarty/csv-to-json",
     language: "Python",
-    stars: 0
+    color: "#3572A5",
   },
-  {
-    title: "ToolsHub",
-    description: "This repo holds a variety of tools that I developed for our team Fossil Friends as we developed Dino Delivery at DigiPen Institute of Technology.",
-    link: "#",
-    language: "Python",
-    stars: 0
-  }
 ];
+
+const artStrip = [
+  { image: "/thumbnails/2.jpeg", alt: "Highguard HUD", caption: "Highguard", link: "https://imjeremy.artstation.com/projects/WXN2mJ" },
+  { image: "/thumbnails/1.jpeg", alt: "Highguard Collection", caption: "Highguard", link: "https://imjeremy.artstation.com/projects/bgEKRn" },
+  { image: "/thumbnails/8.jpeg", alt: "Destiny 2 New Light", caption: "Destiny 2", link: "https://imjeremy.artstation.com/projects/P6PndB" },
+  { image: "/thumbnails/12.jpeg", alt: "Destiny 2 Final Shape", caption: "Destiny 2", link: "https://imjeremy.artstation.com/projects/0lJZRK" },
+  { image: "/thumbnails/14.jpeg", alt: "Scavengers HUD", caption: "Scavengers", link: "https://imjeremy.artstation.com/projects/V2m66n" },
+  { image: "/thumbnails/15.jpeg", alt: "Scavengers Explorers", caption: "Scavengers", link: "https://imjeremy.artstation.com/projects/2BJmvJ" },
+];
+
+const artstationUrl = "https://imjeremy.artstation.com/";
+const githubUrl = "https://github.com/jeremy-mccarty";
+const linkedinUrl = "https://www.linkedin.com/in/jeremymichaelmccarty/";
 ---
 
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Jeremy McCarty Portfolio</title>
+    <title>Jeremy McCarty</title>
   </head>
-  <body class="bg-gray-100 text-gray-800 font-sans">
-    <main class="max-w-7xl mx-auto px-6 py-12">
-
-      <!-- Profile + Bio -->
-      <div class="flex flex-col lg:flex-row gap-12 mb-12">
-        <!-- Left Column: Avatar & Basic Info -->
-        <div class="flex flex-col items-center lg:items-start lg:w-1/3">
-          <img src="/images/avatar.png" alt="Jeremy McCarty" class="w-32 h-32 rounded-full mb-4 shadow-lg" />
-          <h1 class="text-3xl font-bold mb-1">Jeremy McCarty</h1>
-          <p class="text-gray-600 mb-1">jeremy-mccarty · he/him</p>
-          <p class="text-gray-600 mb-2">Senior Technical UI Designer</p>
-          <div class="flex flex-col gap-1 text-gray-600 text-sm">
-            <span>Seattle Area, WA</span>
-            <a href="https://www.linkedin.com/in/jeremymichaelmccarty/" target="_blank" class="text-blue-600 hover:underline">LinkedIn</a>
-            <a href="https://imjeremy.artstation.com/" target="_blank" class="text-blue-600 hover:underline">ArtStation</a>
-          </div>
-        </div>
-
-        <!-- Right Column: Bio -->
-        <div class="lg:w-2/3">
-          <div class="bg-white border rounded-md shadow p-6 text-gray-800 space-y-2">
-            <p>Hi there 👋, I'm Jeremy</p>
-            <ul class="list-disc list-inside space-y-1 text-gray-700">
-              <li>🔎 Looking for my next adventure, find me on <a href="https://www.linkedin.com/in/jeremymichaelmccarty/" class="text-blue-600 hover:underline" target="_blank">LinkedIn</a></li>
-              <li>💻 View my portfolio on <a href="https://imjeremy.artstation.com/" class="text-blue-600 hover:underline" target="_blank">ArtStation</a></li>
-              <li>🚀 Previously Senior Technical UI Designer at Wildlight Entertainment working on Highguard</li>
-              <li>🌐 Previously Senior Technical UI Designer at Bungie working on Destiny 2</li>
-              <li>🎮 Previously Technical UI Designer at Midwinter Entertainment working on Scavengers</li>
-              <li>🌱 Learning Python and Tkinter</li>
-              <li>😄 Pronouns are he/him/his</li>
-              <li>⚡ Hobbies include skateboarding, snowboarding, rock climbing, playing music, and hanging out with my wife and our two pups</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <!-- Pinned Repos -->
-      <h2 class="text-2xl font-bold mb-6">Pinned</h2>
-      <div class="grid gap-6 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-        {pinnedRepos.map((repo) => (
-          <a href={repo.link} target="_blank" class="bg-white border rounded-md shadow hover:shadow-lg transition flex flex-col overflow-hidden p-5">
-            <h3 class="font-semibold text-lg mb-2">{repo.title}</h3>
-            <p class="text-gray-700 mb-4">{repo.description}</p>
-            <div class="flex justify-between text-sm text-gray-500">
-              {repo.language && <span>{repo.language}</span>}
-              {repo.stars !== undefined && <span>⭐ {repo.stars}</span>}
-            </div>
+  <body>
+    <div class="topbar">
+      <button class="theme-toggle" id="themeToggle">Dark</button>
+    </div>
+    <main>
+      <aside>
+        <div class="avatar" style={`background-image: url('/images/avatar.jpg')`}></div>
+        <h1>Jeremy McCarty</h1>
+        <p class="title">Principal Technical UI Designer</p>
+        <p class="location">Seattle Area</p>
+        <div class="btn-row">
+          <a class="btn" href={artstationUrl} target="_blank">
+            <svg class="icon" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M2.1 377.4l43 74.3c4.3 8.5 10.8 15.7 18.9 20.7s17.4 7.6 27 7.6l285.4 0-59.2-102.6-315.1 0zM501.9 350L335.7 59.3c-4.4-8.2-10.9-15.1-18.9-20S299.7 32 290.4 32l-88.4 0 257.3 447.6 40.7-70.5c1.9-3.2 21-29.7 2-59.1zM275.2 304.5l-115.5-200-115.5 200 231 0z"/></svg>
+            ArtStation
           </a>
-        ))}
-      </div>
+          <a class="btn" href={githubUrl} target="_blank">
+            <svg class="icon" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z"/></svg>
+            GitHub
+          </a>
+        </div>
 
+        <div class="sidebar-divider"></div>
+
+        <div class="sidebar-readme">
+          <p>Hi, I'm Jeremy — I build UI for games.</p>
+          <p><strong>Currently</strong></p>
+          <ul class="job-list">
+            <li>Principal Technical UI Designer at Final Strike Games</li>
+          </ul>
+          <p><strong>Previously</strong></p>
+          <ul class="job-list">
+            <li>Senior Technical UI Designer at Wildlight Entertainment</li>
+            <li>Senior Technical UI Designer at Bungie</li>
+            <li>Technical UI Designer at Midwinter Entertainment</li>
+          </ul>
+          <p>Outside of work I enjoy fixing bikes, writing and recording music, skateboarding, and spending time working on house projects.</p>
+        </div>
+
+        <div class="sidebar-divider"></div>
+
+        <ul class="meta">
+          <li>
+            <a href={linkedinUrl} target="_blank">
+              <svg class="icon" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><path d="M100.3 448l-92.9 0 0-299.1 92.9 0 0 299.1zM53.8 108.1C24.1 108.1 0 83.5 0 53.8 0 39.5 5.7 25.9 15.8 15.8s23.8-15.8 38-15.8 27.9 5.7 38 15.8 15.8 23.8 15.8 38c0 29.7-24.1 54.3-53.8 54.3zM447.9 448l-92.7 0 0-145.6c0-34.7-.7-79.2-48.3-79.2-48.3 0-55.7 37.7-55.7 76.7l0 148.1-92.8 0 0-299.1 89.1 0 0 40.8 1.3 0c12.4-23.5 42.7-48.3 87.9-48.3 94 0 111.3 61.9 111.3 142.3l0 164.3-.1 0z"/></svg>
+              LinkedIn
+            </a>
+          </li>
+        </ul>
+      </aside>
+
+      <section>
+        <div class="section-title">Featured Work</div>
+        <div class="art-strip">
+          {artStrip.map((art) => (
+            <a class="art-thumb" href={art.link} target="_blank">
+              <img src={art.image} alt={art.alt} />
+              <div class="cap">{art.caption}</div>
+            </a>
+          ))}
+        </div>
+        <p class="view-more"><a href={artstationUrl} target="_blank">View full portfolio on ArtStation →</a></p>
+
+        <div class="section-title">Small Things</div>
+        <div class="pinned-grid">
+          {smallThings.map((repo) => (
+            <a class="repo-card" href={repo.link} target="_blank">
+              <div class="repo-name">{repo.title}</div>
+              <div class="repo-desc">{repo.description}</div>
+              <div class="repo-footer">
+                <span><span class="lang-dot" style={`background:${repo.color};`}></span>{repo.language}</span>
+              </div>
+            </a>
+          ))}
+        </div>
+
+        <div class="section-title">Projects</div>
+        <div class="pinned-grid">
+          {projects.map((repo) => (
+            <a class="repo-card" href={repo.link} target="_blank">
+              <div class="repo-name">{repo.title}</div>
+              <div class="repo-desc">{repo.description}</div>
+              <div class="repo-footer">
+                <span><span class="lang-dot" style={`background:${repo.color};`}></span>{repo.language}</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
     </main>
+
+    <script>
+      const root = document.documentElement;
+      const btn = document.getElementById("themeToggle")!;
+      const prefersLight = window.matchMedia("(prefers-color-scheme: light)").matches;
+      let theme = localStorage.getItem("theme") || (prefersLight ? "light" : "dark");
+      function apply(t: string) {
+        root.setAttribute("data-theme", t);
+        btn.textContent = t === "light" ? "Light" : "Dark";
+      }
+      apply(theme);
+      btn.addEventListener("click", () => {
+        theme = theme === "light" ? "dark" : "light";
+        localStorage.setItem("theme", theme);
+        apply(theme);
+      });
+    </script>
   </body>
 </html>
+
+<style>
+  :root {
+    --bg: #0d1117;
+    --bg-inset: #161b22;
+    --border: #30363d;
+    --text: #c9d1d9;
+    --muted: #8b949e;
+    --link: #58a6ff;
+    --btn: #21262d;
+    --btn-border: #30363d;
+  }
+  :root[data-theme="light"] {
+    --bg: #ffffff;
+    --bg-inset: #f6f8fa;
+    --border: #d0d7de;
+    --text: #1f2328;
+    --muted: #656d76;
+    --link: #0969da;
+    --btn: #f6f8fa;
+    --btn-border: #d0d7de;
+  }
+  :global(*) { box-sizing: border-box; }
+  :global(body) {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    transition: background 0.15s, color 0.15s;
+  }
+  main {
+    max-width: 1012px;
+    margin: 0 auto;
+    padding: 1.5rem 1.5rem 4rem;
+    display: grid;
+    grid-template-columns: 296px 1fr;
+    gap: 2rem;
+  }
+  @media (max-width: 700px) {
+    main { grid-template-columns: 1fr; }
+  }
+
+  .topbar {
+    max-width: 1012px;
+    margin: 0 auto;
+    padding: 1rem 1.5rem 0;
+    display: flex;
+    justify-content: flex-end;
+  }
+  .theme-toggle {
+    background: var(--btn);
+    border: 1px solid var(--btn-border);
+    color: var(--text);
+    border-radius: 6px;
+    padding: 0.35rem 0.7rem;
+    font-size: 0.8rem;
+    cursor: pointer;
+  }
+  .theme-toggle:hover { border-color: var(--muted); }
+
+  .avatar {
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background-size: cover;
+    background-position: center calc(50% + 20px);
+    margin-bottom: 1.25rem;
+    border: 1px solid var(--border);
+  }
+  h1 {
+    font-size: 1.5rem;
+    margin: 0;
+    line-height: 1.25;
+  }
+  .title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin: 0.15rem 0 0.25rem;
+    color: var(--text);
+  }
+  .location {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin: 0 0 1rem;
+  }
+  .btn-row {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+  .btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    background: var(--btn);
+    border: 1px solid var(--btn-border);
+    color: var(--text);
+    text-decoration: none;
+    padding: 0.4rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+  }
+  .btn:hover { border-color: var(--muted); }
+  .icon {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+  .sidebar-divider {
+    border-top: 1px solid var(--border);
+    margin: 1.25rem 0;
+  }
+  .sidebar-readme {
+    font-size: 0.85rem;
+    color: var(--text);
+  }
+  .sidebar-readme p {
+    margin: 0 0 0.75rem;
+  }
+  .job-list {
+    list-style: none;
+    margin: 0 0 0.75rem;
+    padding: 0;
+  }
+  .job-list li {
+    position: relative;
+    padding-left: 0.9rem;
+  }
+  .job-list li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+  }
+  ul.meta {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  ul.meta li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.6rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+  ul.meta a {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--muted);
+    text-decoration: none;
+  }
+  ul.meta a:hover { color: var(--link); text-decoration: underline; }
+
+  .section-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0 0 1rem;
+  }
+  .pinned-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+  @media (max-width: 500px) {
+    .pinned-grid { grid-template-columns: 1fr; }
+  }
+  .repo-card {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1rem;
+    background: var(--bg);
+    text-decoration: none;
+    color: var(--text);
+    display: block;
+  }
+  .repo-card:hover { border-color: var(--muted); }
+  .repo-name {
+    color: var(--link);
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 0.4rem;
+  }
+  .repo-desc {
+    color: var(--muted);
+    font-size: 0.8rem;
+    margin-bottom: 1rem;
+    min-height: 2.4em;
+  }
+  .repo-footer {
+    display: flex;
+    gap: 1rem;
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+  .lang-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 0.3rem;
+  }
+  .view-more {
+    margin: 0.75rem 0 2.5rem;
+    font-size: 0.8rem;
+  }
+  .view-more a {
+    color: var(--link);
+    text-decoration: none;
+  }
+
+  .art-strip {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 0.6rem;
+  }
+  @media (max-width: 600px) {
+    .art-strip { grid-template-columns: repeat(3, 1fr); }
+  }
+  .art-thumb {
+    position: relative;
+    aspect-ratio: 1;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    display: block;
+  }
+  .art-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: saturate(0.9);
+    transition: transform 0.25s ease, filter 0.25s ease;
+  }
+  .art-thumb:hover img {
+    transform: scale(1.08);
+    filter: saturate(1.1);
+  }
+  .art-thumb .cap {
+    position: absolute;
+    inset: auto 0 0 0;
+    background: linear-gradient(0deg, rgba(0,0,0,0.75), transparent);
+    color: #fff;
+    font-size: 0.65rem;
+    padding: 0.4rem 0.5rem 0.3rem;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .art-thumb:hover .cap { opacity: 1; }
+</style>
