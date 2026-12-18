@@ -1,43 +1,38 @@
-# Astro Starter Kit: Minimal
+# jeremy-mccarty.github.io
+
+Personal portfolio site at <https://jeremymccarty.me> (see `CNAME`). One static page built with [Astro](https://astro.build) and Tailwind CSS.
+
+## Content
+
+All content is hardcoded in `src/pages/index.astro`: no build-time fetching.
+
+- Sidebar: bio, work history, ArtStation / GitHub / LinkedIn links, light/dark toggle (saved in `localStorage`).
+- Featured Work: thumbnail strip linking to ArtStation projects.
+- Small Things and Projects: repo cards for selected GitHub projects.
+
+To update the site, edit the arrays at the top of `index.astro` (`artStrip`, `smallThings`, `projects`) and add images under `public/`.
+
+## Develop
+
+Requires Node 20.
 
 ```sh
-npm create astro@latest -- --template minimal
+npm install
+npm run dev       # local dev server
+npm run build     # static output to dist/
+npm run preview   # serve dist/ locally
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Deploy
 
-## 🚀 Project Structure
+Pushes to `main` run `.github/workflows/deploy.yml`, which builds and publishes `dist/` to GitHub Pages.
 
-Inside of your Astro project, you'll see the following folders and files:
+## Layout
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+- `src/pages/index.astro`: page markup, data and styles
+- `src/styles/global.css`, `tailwind.config.cjs`: shared styling
+- `public/`: favicons, avatar, art thumbnails
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## License
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+MIT, see `LICENSE`.
